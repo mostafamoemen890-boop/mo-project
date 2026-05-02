@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Market project</title>
+           <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+  href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900&display=swap"
+  rel="stylesheet" />
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/tw-elements/css/tw-elements.min.css" />
+<script src="https://cdn.tailwindcss.com/3.3.0"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      fontFamily: {
+        sans: ["Roboto", "sans-serif"],
+        body: ["Roboto", "sans-serif"],
+        mono: ["ui-monospace", "monospace"],
+      },
+    },
+    corePlugins: {
+      preflight: false,
+    },
+  };
+</script>
+</head>
+<body>
+<!-- Main navigation container -->
+<nav
+  class="flex-no-wrap relative flex w-full items-center justify-between bg-zinc-50 py-2 shadow-dark-mild dark:bg-neutral-700 lg:flex-wrap lg:justify-start lg:py-4">
+  <div class="flex w-full flex-wrap items-center justify-between px-3">
+    <!-- Hamburger button for mobile view -->
+    <button
+      class="block border-0 bg-transparent px-2 text-black/50 hover:no-underline hover:shadow-none focus:no-underline focus:shadow-none focus:outline-none focus:ring-0 dark:text-neutral-200 lg:hidden"
+      type="button"
+      data-twe-collapse-init
+      data-twe-target="#navbarSupportedContent1"
+      aria-controls="navbarSupportedContent1"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+      <!-- Hamburger icon -->
+      <span
+        class="[&>svg]:w-7 [&>svg]:stroke-black/50 dark:[&>svg]:stroke-neutral-200">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="currentColor">
+          <path
+            fill-rule="evenodd"
+            d="M3 6.75A.75.75 0 013.75 6h16.5a.75.75 0 010 1.5H3.75A.75.75 0 013 6.75zM3 12a.75.75 0 01.75-.75h16.5a.75.75 0 010 1.5H3.75A.75.75 0 013 12zm0 5.25a.75.75 0 01.75-.75h16.5a.75.75 0 010 1.5H3.75a.75.75 0 01-.75-.75z"
+            clip-rule="evenodd" />
+        </svg>
+      </span>
+    </button>
+
+    <!-- Collapsible navigation container -->
+    <div
+      class="!visible hidden flex-grow basis-[100%] items-center lg:!flex lg:basis-auto"
+      id="navbarSupportedContent1"
+      data-twe-collapse-item>
+      <!-- Logo -->
+      <a
+        class="mb-4 me-5 ms-2 mt-3 flex items-center text-neutral-900 hover:text-neutral-900 focus:text-neutral-900 dark:text-neutral-200 dark:hover:text-neutral-400 dark:focus:text-neutral-400 lg:mb-0 lg:mt-0"
+        href="#">
+        <img
+          src="https://tecdn.b-cdn.net/img/logo/te-transparent-noshadows.webp"
+          style="height: 15px"
+          alt="TE Logo"
+          loading="lazy" />
+      </a>
+      <!-- Left navigation links -->
+      <ul
+        class="list-style-none me-auto flex flex-col ps-0 lg:flex-row"
+        data-twe-navbar-nav-ref>
+        <li class="mb-4 lg:mb-0 lg:pe-2" data-twe-nav-item-ref>
+          <!-- Dashboard link -->
+          <a
+            class="text-black/60 transition duration-200 hover:text-black/80 hover:ease-in-out focus:text-black/80 active:text-black/80 motion-reduce:transition-none dark:text-white/60 dark:hover:text-white/80 dark:focus:text-white/80 dark:active:text-white/80 lg:px-2"
+            href="home.html"
+            data-twe-nav-link-ref
+            >home</a
+          >
+        </li>
+        <!-- Team link -->
+        <li class="mb-4 lg:mb-0 lg:pe-2" data-twe-nav-item-ref>
+          <a
+            class="text-black/60 transition duration-200 hover:text-black/80 hover:ease-in-out focus:text-black/80 active:text-black/80 motion-reduce:transition-none dark:text-white/60 dark:hover:text-white/80 dark:focus:text-white/80 dark:active:text-white/80 lg:px-2"
+            href="contact.html"
+            data-twe-nav-link-ref
+            >contact us</a
+          >
+        </li>
+        <!-- Projects link -->
+        <li class="mb-4 lg:mb-0 lg:pe-2" data-twe-nav-item-ref>
+          <a
+            class="text-black/60 transition duration-200 hover:text-black/80 hover:ease-in-out focus:text-black/80 active:text-black/80 motion-reduce:transition-none dark:text-white/60 dark:hover:text-white/80 dark:focus:text-white/80 dark:active:text-white/80 lg:px-2"
+            href="register.html"
+            data-twe-nav-link-ref
+            >create acaount</a
+          >
+        </li>
+      </ul>
+      <!-- Left links -->
+    </div>
+
+    <!-- Right elements -->
+    <div class="relative flex items-center">
+      <!-- Icon -->
+      <a class="me-4 text-neutral-600 dark:text-white" href="#">
+        <span class="[&>svg]:w-5">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor">
+            <path
+              d="M2.25 2.25a.75.75 0 000 1.5h1.386c.17 0 .318.114.362.278l2.558 9.592a3.752 3.752 0 00-2.806 3.63c0 .414.336.75.75.75h15.75a.75.75 0 000-1.5H5.378A2.25 2.25 0 017.5 15h11.218a.75.75 0 00.674-.421 60.358 60.358 0 002.96-7.228.75.75 0 00-.525-.965A60.864 60.864 0 005.68 4.509l-.232-.867A1.875 1.875 0 003.636 2.25H2.25zM3.75 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM16.5 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0z" />
+          </svg>
+        </span>
+      </a>
+
+      <!-- First dropdown container -->
+      <div
+        class="relative"
+        data-twe-dropdown-ref
+        data-twe-dropdown-alignment="end">
+        <!-- First dropdown trigger -->
+        <a
+          class="me-4 flex items-center text-neutral-600 dark:text-white"
+          href="#"
+          id="dropdownMenuButton1"
+          role="button"
+          data-twe-dropdown-toggle-ref
+          aria-expanded="false">
+          <!-- Dropdown trigger icon -->
+          <span class="[&>svg]:w-5">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M5.25 9a6.75 6.75 0 0113.5 0v.75c0 2.123.8 4.057 2.118 5.52a.75.75 0 01-.297 1.206c-1.544.57-3.16.99-4.831 1.243a3.75 3.75 0 11-7.48 0 24.585 24.585 0 01-4.831-1.244.75.75 0 01-.298-1.205A8.217 8.217 0 005.25 9.75V9zm4.502 8.9a2.25 2.25 0 104.496 0 25.057 25.057 0 01-4.496 0z"
+                clip-rule="evenodd" />
+            </svg>
+          </span>
+          <!-- Notification counter -->
+          <span
+            class="absolute -mt-4 ms-2.5 rounded-full bg-danger px-[0.35em] py-[0.15em] text-[0.6rem] font-bold leading-none text-white"
+            >1</span
+          >
+        </a>
+        <!-- First dropdown menu -->
+        <ul
+          class="absolute z-[1000] float-left m-0 hidden min-w-max list-none overflow-hidden rounded-lg border-none bg-white bg-clip-padding text-left text-base shadow-lg data-[twe-dropdown-show]:block dark:bg-surface-dark"
+          aria-labelledby="dropdownMenuButton1"
+          data-twe-dropdown-menu-ref>
+          <!-- First dropdown menu items -->
+          <li>
+            <a
+              class="block w-full whitespace-nowrap bg-white px-4 py-2 text-sm font-normal text-neutral-700 hover:bg-zinc-200/60 focus:bg-zinc-200/60 focus:outline-none active:bg-zinc-200/60 active:no-underline dark:bg-surface-dark dark:text-white dark:hover:bg-neutral-800/25 dark:focus:bg-neutral-800/25 dark:active:bg-neutral-800/25"
+              href="#"
+              data-twe-dropdown-item-ref
+              >Action</a
+            >
+          </li>
+          <li>
+            <a
+              class="block w-full whitespace-nowrap bg-white px-4 py-2 text-sm font-normal text-neutral-700 hover:bg-zinc-200/60 focus:bg-zinc-200/60 focus:outline-none active:bg-zinc-200/60 active:no-underline dark:bg-surface-dark dark:text-white dark:hover:bg-neutral-800/25 dark:focus:bg-neutral-800/25 dark:active:bg-neutral-800/25"
+              href="#"
+              data-twe-dropdown-item-ref
+              >Another action</a
+            >
+          </li>
+          <li>
+            <a
+              class="block w-full whitespace-nowrap bg-white px-4 py-2 text-sm font-normal text-neutral-700 hover:bg-zinc-200/60 focus:bg-zinc-200/60 focus:outline-none active:bg-zinc-200/60 active:no-underline dark:bg-surface-dark dark:text-white dark:hover:bg-neutral-800/25 dark:focus:bg-neutral-800/25 dark:active:bg-neutral-800/25"
+              href="#"
+              data-twe-dropdown-item-ref
+              >Something else here</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Second dropdown container -->
+      <div
+        class="relative"
+        data-twe-dropdown-ref
+        data-twe-dropdown-alignment="end">
+        <!-- Second dropdown trigger -->
+        <a
+          class="flex items-center whitespace-nowrap transition duration-150 ease-in-out motion-reduce:transition-none"
+          href="#"
+          id="dropdownMenuButton2"
+          role="button"
+          data-twe-dropdown-toggle-ref
+          aria-expanded="false">
+          <!-- User avatar -->
+          <img
+            src="https://tecdn.b-cdn.net/img/new/avatars/2.jpg"
+            class="rounded-full"
+            style="height: 25px; width: 25px"
+            alt=""
+            loading="lazy" />
+        </a>
+        <!-- Second dropdown menu -->
+        <ul
+          class="absolute z-[1000] float-left m-0 hidden min-w-max list-none overflow-hidden rounded-lg border-none bg-white bg-clip-padding text-left text-base shadow-lg data-[twe-dropdown-show]:block dark:bg-surface-dark"
+          aria-labelledby="dropdownMenuButton2"
+          data-twe-dropdown-menu-ref>
+          <!-- Second dropdown menu items -->
+          <li>
+            <a
+              class="block w-full whitespace-nowrap bg-white px-4 py-2 text-sm font-normal text-neutral-700 hover:bg-zinc-200/60 focus:bg-zinc-200/60 focus:outline-none active:bg-zinc-200/60 active:no-underline dark:bg-surface-dark dark:text-white dark:hover:bg-neutral-800/25 dark:focus:bg-neutral-800/25 dark:active:bg-neutral-800/25"
+              href="#"
+              data-twe-dropdown-item-ref
+              >Action</a
+            >
+          </li>
+          <li>
+            <a
+              class="block w-full whitespace-nowrap bg-white px-4 py-2 text-sm font-normal text-neutral-700 hover:bg-zinc-200/60 focus:bg-zinc-200/60 focus:outline-none active:bg-zinc-200/60 active:no-underline dark:bg-surface-dark dark:text-white dark:hover:bg-neutral-800/25 dark:focus:bg-neutral-800/25 dark:active:bg-neutral-800/25"
+              href="#"
+              data-twe-dropdown-item-ref
+              >Another action</a
+            >
+          </li>
+          <li>
+            <a
+              class="block w-full whitespace-nowrap bg-white px-4 py-2 text-sm font-normal text-neutral-700 hover:bg-zinc-200/60 focus:bg-zinc-200/60 focus:outline-none active:bg-zinc-200/60 active:no-underline dark:bg-surface-dark dark:text-white dark:hover:bg-neutral-800/25 dark:focus:bg-neutral-800/25 dark:active:bg-neutral-800/25"
+              href="#"
+              data-twe-dropdown-item-ref
+              >Something else here</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- Right elements -->
+  </div>
+</nav>
+<header>
+  <!-- Navigation bar -->
+  <nav
+    class="relative flex w-full items-center justify-between bg-white py-2 shadow-dark-mild dark:bg-body-dark lg:flex-wrap lg:justify-start lg:py-4"
+    data-twe-navbar-ref>
+    <div class="flex w-full flex-wrap items-center justify-between px-3">
+      <div class="flex items-center">
+        <!-- Hamburger menu button -->
+        <button
+          class="border-0 bg-transparent px-2 text-xl leading-none transition-shadow duration-150 ease-in-out hover:text-neutral-700 focus:text-neutral-700 dark:hover:text-white dark:focus:text-white lg:hidden"
+          type="button"
+          data-twe-collapse-init
+          data-twe-target="#navbarSupportedContentX"
+          aria-controls="navbarSupportedContentX"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <!-- Hamburger menu icon -->
+          <span
+            class="[&>svg]:h-7 [&>svg]:w-7 [&>svg]:stroke-black/50 dark:[&>svg]:stroke-neutral-200">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      
+    </div>
+  </nav>
+
+  <!-- Hero section with background image, heading, subheading and button -->
+  <div
+    class="relative h-[350px] overflow-hidden bg-[url('https://tecdn.b-cdn.net/img/new/slides/041.webp')] bg-cover bg-[50%] bg-no-repeat">
+    <div
+      class="absolute bottom-0 left-0 right-0 top-0 h-full w-full overflow-hidden bg-black/60 bg-fixed">
+      <div class="flex h-full items-center justify-center">
+        <div class="px-6 text-center text-white md:px-12">
+          <h1 class="mb-6 text-5xl font-bold">My Market Place</h1>
+          <h3 class="mb-8 text-3xl font-bold">By Mostafa Moemen</h3>
+          <button
+            type="button"
+            class="inline-block rounded border-2 border-neutral-50 px-6 pb-[6px] pt-2 text-xs font-medium uppercase leading-normal text-neutral-50 transition duration-150 ease-in-out hover:border-neutral-300 hover:text-neutral-200 focus:border-neutral-300 focus:text-neutral-200 focus:outline-none focus:ring-0 active:border-neutral-300 active:text-neutral-200 dark:hover:bg-neutral-600 dark:focus:bg-neutral-600"
+            data-twe-ripple-init
+            data-twe-ripple-color="light">
+            Call to action
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div
+  id="carouselExampleCaptions"
+  class="relative"
+  data-twe-carousel-init
+  data-twe-ride="carousel">
+  <!--Carousel indicators-->
+  <div
+    class="absolute bottom-0 left-0 right-0 z-[2] mx-[15%] mb-4 flex list-none justify-center p-0"
+    data-twe-carousel-indicators>
+    <button
+      type="button"
+      data-twe-target="#carouselExampleCaptions"
+      data-twe-slide-to="0"
+      data-twe-carousel-active
+      class="mx-[3px] box-content h-[3px] w-[30px] flex-initial cursor-pointer border-0 border-y-[10px] border-solid border-transparent bg-white bg-clip-padding p-0 -indent-[999px] opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
+      aria-current="true"
+      aria-label="Slide 1"></button>
+    <button
+      type="button"
+      data-twe-target="#carouselExampleCaptions"
+      data-twe-slide-to="1"
+      class="mx-[3px] box-content h-[3px] w-[30px] flex-initial cursor-pointer border-0 border-y-[10px] border-solid border-transparent bg-white bg-clip-padding p-0 -indent-[999px] opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
+      aria-label="Slide 2"></button>
+    <button
+      type="button"
+      data-twe-target="#carouselExampleCaptions"
+      data-twe-slide-to="2"
+      class="mx-[3px] box-content h-[3px] w-[30px] flex-initial cursor-pointer border-0 border-y-[10px] border-solid border-transparent bg-white bg-clip-padding p-0 -indent-[999px] opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
+      aria-label="Slide 3"></button>
+  </div>
+
+  <!--Carousel items-->
+  <div
+    class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">
+    <!--First item-->
+    <div
+      class="relative float-left -mr-[100%] w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
+      data-twe-carousel-active
+      data-twe-carousel-item
+      style="backface-visibility: hidden">
+      <img
+        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(15).jpg"
+        class="block w-full"
+        alt="..." />
+      <div
+        class="absolute inset-x-[15%] bottom-5 hidden py-5 text-center text-white md:block">
+        <h5 class="text-xl">First slide label</h5>
+        <p>
+          Some representative placeholder content for the first slide.
+        </p>
+      </div>
+    </div>
+    <!--Second item-->
+    <div
+      class="relative float-left -mr-[100%] hidden w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
+      data-twe-carousel-item
+      style="backface-visibility: hidden">
+      <img
+        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(22).jpg"
+        class="block w-full"
+        alt="..." />
+      <div
+        class="absolute inset-x-[15%] bottom-5 hidden py-5 text-center text-white md:block">
+        <h5 class="text-xl">Second slide label</h5>
+        <p>
+          Some representative placeholder content for the second slide.
+        </p>
+      </div>
+    </div>
+    <!--Third item-->
+    <div
+      class="relative float-left -mr-[100%] hidden w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
+      data-twe-carousel-item
+      style="backface-visibility: hidden">
+      <img
+        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(23).jpg"
+        class="block w-full"
+        alt="..." />
+      <div
+        class="absolute inset-x-[15%] bottom-5 hidden py-5 text-center text-white md:block">
+        <h5 class="text-xl">Third slide label</h5>
+        <p>
+          Some representative placeholder content for the third slide.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!--Carousel controls - prev item-->
+  <button
+    class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-white opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-white hover:no-underline hover:opacity-90 hover:outline-none focus:text-white focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+    type="button"
+    data-twe-target="#carouselExampleCaptions"
+    data-twe-slide="prev">
+    <span class="inline-block h-8 w-8">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="h-6 w-6">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M15.75 19.5L8.25 12l7.5-7.5" />
+      </svg>
+    </span>
+    <span
+      class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"
+      >Previous</span
+    >
+  </button>
+  <!--Carousel controls - next item-->
+  <button
+    class="absolute bottom-0 right-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-white opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-white hover:no-underline hover:opacity-90 hover:outline-none focus:text-white focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+    type="button"
+    data-twe-target="#carouselExampleCaptions"
+    data-twe-slide="next">
+    <span class="inline-block h-8 w-8">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="h-6 w-6">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+      </svg>
+    </span>
+    <span
+      class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"
+      >Next</span
+    >
+  </button>
+</div>
+<div class="mt-10 flex justify-around ">
+  <div
+  class="flex flex-col justify-center items-center w-100 rounded-lg bg-white shadow-secondary-1 dark:bg-surface-dark">
+  <div
+    class="relative overflow-hidden bg-cover bg-no-repeat"
+    data-twe-ripple-init
+    data-twe-ripple-color="light">
+    <img
+      class="h-72 rounded-t-lg"
+      src="data:image/jpeg;base64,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"
+      alt="" />
+    <a href="#!">
+      <div
+        class="absolute bottom-0 left-0 right-0 top-0 h-full w-full overflow-hidden bg-[hsla(0,0%,98%,0.15)] bg-fixed opacity-0 transition duration-300 ease-in-out hover:opacity-100"></div>
+    </a>
+  </div>
+  <div class="p-6 text-surface dark:text-white flex flex-col justify-center items-center">
+    <h5 class="mb-2 text-xl font-medium leading-tight">Pantalon</h5>
+    <p class="mb-4 text-base">
+      Some quick example text to build on the card title and make up the
+      bulk of the card's content.
+    </p>
+    <button
+      type="button"
+      class="inline-block rounded bg-primary px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-white shadow-primary-3 transition duration-150 ease-in-out hover:bg-primary-accent-300 hover:shadow-primary-2 focus:bg-primary-accent-300 focus:shadow-primary-2 focus:outline-none focus:ring-0 active:bg-primary-600 active:shadow-primary-2 dark:shadow-black/30 dark:hover:shadow-dark-strong dark:focus:shadow-dark-strong dark:active:shadow-dark-strong"
+      data-twe-ripple-init
+      data-twe-ripple-color="light">
+      buy
+    </button>
+  </div>
+</div>
+
+  <div
+  class="flex flex-col justify-center items-center w-100 rounded-lg bg-white shadow-secondary-1 dark:bg-surface-dark">
+  <div
+    class="relative overflow-hidden bg-cover bg-no-repeat"
+    data-twe-ripple-init
+    data-twe-ripple-color="light">
+    <img
+      class="h-72 rounded-t-lg"
+      src="data:image/jpeg;base64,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"
+      alt="" />
+    <a href="#!">
+      <div
+        class="absolute bottom-0 left-0 right-0 top-0 h-full w-full overflow-hidden bg-[hsla(0,0%,98%,0.15)] bg-fixed opacity-0 transition duration-300 ease-in-out hover:opacity-100"></div>
+    </a>
+  </div>
+  <div class="p-6 text-surface dark:text-white flex flex-col justify-center items-center">
+    <h5 class="mb-2 text-xl font-medium leading-tight">shoes</h5>
+    <p class="mb-4 text-base">
+      Some quick example text to build on the card title and make up the
+      bulk of the card's content.
+    </p>
+    <button
+      type="button"
+      class="inline-block rounded bg-primary px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-white shadow-primary-3 transition duration-150 ease-in-out hover:bg-primary-accent-300 hover:shadow-primary-2 focus:bg-primary-accent-300 focus:shadow-primary-2 focus:outline-none focus:ring-0 active:bg-primary-600 active:shadow-primary-2 dark:shadow-black/30 dark:hover:shadow-dark-strong dark:focus:shadow-dark-strong dark:active:shadow-dark-strong"
+      data-twe-ripple-init
+      data-twe-ripple-color="light">
+      buy
+    </button>
+  </div>
+</div>
+
+  <div
+  class="flex flex-col justify-center items-center w-100 rounded-lg bg-white shadow-secondary-1 dark:bg-surface-dark">
+  <div
+    class="relative overflow-hidden bg-cover bg-no-repeat"
+    data-twe-ripple-init
+    data-twe-ripple-color="light">
+    <img
+      class="h-72 rounded-t-lg"
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROcUYrsP7bHmmAld0qERknLXbk9hpa4Msipg&s"
+      alt="" />
+    <a href="#!">
+      <div
+        class="absolute bottom-0 left-0 right-0 top-0 h-full w-full overflow-hidden bg-[hsla(0,0%,98%,0.15)] bg-fixed opacity-0 transition duration-300 ease-in-out hover:opacity-100"></div>
+    </a>
+  </div>
+  <div class="p-6 text-surface dark:text-white flex flex-col justify-center items-center">
+    <h5 class="mb-2 text-xl font-medium leading-tight">jacket</h5>
+    <p class="mb-4 text-base">
+      Some quick example text to build on the card title and make up the
+      bulk of the card's content.
+    </p>
+    <button
+      type="button"
+      class="inline-block rounded bg-primary px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-white shadow-primary-3 transition duration-150 ease-in-out hover:bg-primary-accent-300 hover:shadow-primary-2 focus:bg-primary-accent-300 focus:shadow-primary-2 focus:outline-none focus:ring-0 active:bg-primary-600 active:shadow-primary-2 dark:shadow-black/30 dark:hover:shadow-dark-strong dark:focus:shadow-dark-strong dark:active:shadow-dark-strong"
+      data-twe-ripple-init
+      data-twe-ripple-color="light">
+      buy
+    </button>
+  </div>
+</div>
+
+  <div
+  class="flex flex-col justify-center items-center w-100 rounded-lg bg-white shadow-secondary-1 dark:bg-surface-dark">
+  <div
+    class="relative overflow-hidden bg-cover bg-no-repeat"
+    data-twe-ripple-init
+    data-twe-ripple-color="light">
+    <img
+      class="h-72 rounded-t-lg"
+      src="data:image/jpeg;base64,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"
+      alt="" />
+    <a href="#!">
+      <div
+        class="absolute bottom-0 left-0 right-0 top-0 h-full w-full overflow-hidden bg-[hsla(0,0%,98%,0.15)] bg-fixed opacity-0 transition duration-300 ease-in-out hover:opacity-100"></div>
+    </a>
+  </div>
+  <div class="p-6 text-surface dark:text-white flex flex-col justify-center items-center">
+    <h5 class="mb-2 text-xl font-medium leading-tight">glasses</h5>
+    <p class="mb-4 text-base">
+      Some quick example text to build on the card title and make up the
+      bulk of the card's content.
+    </p>
+    <button
+      type="button"
+      class="inline-block rounded bg-primary px-6 pb-2 pt-2.5 text-xs font-medium uppercase leading-normal text-white shadow-primary-3 transition duration-150 ease-in-out hover:bg-primary-accent-300 hover:shadow-primary-2 focus:bg-primary-accent-300 focus:shadow-primary-2 focus:outline-none focus:ring-0 active:bg-primary-600 active:shadow-primary-2 dark:shadow-black/30 dark:hover:shadow-dark-strong dark:focus:shadow-dark-strong dark:active:shadow-dark-strong"
+      data-twe-ripple-init
+      data-twe-ripple-color="light">
+      buy
+    </button>
+  </div>
+</div>
+
+</div>
+<!-- Footer container -->
+<footer
+  class="bg-zinc-50 text-center text-surface/75 dark:bg-neutral-700 dark:text-white/75 lg:text-left">
+  <div
+    class="flex items-center justify-center border-b-2 border-neutral-200 p-6 dark:border-white/10 lg:justify-between">
+    <div class="me-12 hidden lg:block">
+      <span>Get connected with us on social networks:</span>
+    </div>
+    <!-- Social network icons container -->
+    <div class="flex justify-center">
+      <a href="#!" class="me-6 [&>svg]:h-4 [&>svg]:w-4">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 320 512">
+          <!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc. -->
+          <path
+            d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z" />
+        </svg>
+      </a>
+      <a href="#!" class="me-6 [&>svg]:h-4 [&>svg]:w-4 ">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 512 512">
+          <!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc. -->
+          <path
+            d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" />
+        </svg>
+      </a>
+      <a href="#!" class="me-6 [&>svg]:h-4 [&>svg]:w-4">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 488 512">
+          <!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc. -->
+          <path
+            d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z" />
+        </svg>
+      </a>
+      <a href="#!" class="me-6 [&>svg]:h-4 [&>svg]:w-4">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 448 512">
+          <!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc. -->
+          <path
+            d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
+        </svg>
+      </a>
+      <a href="#!" class="me-6 [&>svg]:h-4 [&>svg]:w-4">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 448 512">
+          <!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc. -->
+          <path
+            d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z" />
+        </svg>
+      </a>
+      <a href="#!" class="[&>svg]:h-4 [&>svg]:w-4">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="currentColor"
+          viewBox="0 0 496 512">
+          <!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc. -->
+          <path
+            d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3 .3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5 .3-6.2 2.3zm44.2-1.7c-2.9 .7-4.9 2.6-4.6 4.9 .3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3 .7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3 .3 2.9 2.3 3.9 1.6 1 3.6 .7 4.3-.7 .7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3 .7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3 .7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main container div: holds the entire content of the footer, including four sections (TW Elements, Products, Useful links, and Contact), with responsive styling and appropriate padding/margins. -->
+  <div class="mx-6 py-10 text-center md:text-left">
+    <div class="grid-1 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <!-- TW Elements section -->
+      <div class="">
+        <h6
+          class="mb-4 flex items-center justify-center font-semibold uppercase md:justify-start">
+          <span class="me-3 [&>svg]:h-4 [&>svg]:w-4">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M12.378 1.602a.75.75 0 00-.756 0L3 6.632l9 5.25 9-5.25-8.622-5.03zM21.75 7.93l-9 5.25v9l8.628-5.032a.75.75 0 00.372-.648V7.93zM11.25 22.18v-9l-9-5.25v8.57a.75.75 0 00.372.648l8.628 5.033z" />
+            </svg>
+          </span>
+          TW Elements
+        </h6>
+        <p>
+          Here you can use rows and columns to organize your footer
+          content. Lorem ipsum dolor sit amet, consectetur adipisicing
+          elit.
+        </p>
+      </div>
+      <!-- Products section -->
+      <div>
+        <h6
+          class="mb-4 flex justify-center font-semibold uppercase md:justify-start">
+          Products
+        </h6>
+        <p class="mb-4">
+          <a href="#!">Angular</a>
+        </p>
+        <p class="mb-4">
+          <a href="#!">React</a>
+        </p>
+        <p class="mb-4">
+          <a href="#!">Vue</a>
+        </p>
+        <p>
+          <a href="#!">Laravel</a>
+        </p>
+      </div>
+      <!-- Useful links section -->
+      <div>
+        <h6
+          class="mb-4 flex justify-center font-semibold uppercase md:justify-start">
+          Useful links
+        </h6>
+        <p class="mb-4">
+          <a href="#!">Pricing</a>
+        </p>
+        <p class="mb-4">
+          <a href="#!">Settings</a>
+        </p>
+        <p class="mb-4">
+          <a href="#!">Orders</a>
+        </p>
+        <p>
+          <a href="#!">Help</a>
+        </p>
+      </div>
+      <!-- Contact section -->
+      <div>
+        <h6
+          class="mb-4 flex justify-center font-semibold uppercase md:justify-start">
+          Contact
+        </h6>
+        <p class="mb-4 flex items-center justify-center md:justify-start">
+          <span class="me-3 [&>svg]:h-5 [&>svg]:w-5">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
+              <path
+                d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z" />
+            </svg>
+          </span>
+          New York, NY 10012, US
+        </p>
+        <p class="mb-4 flex items-center justify-center md:justify-start">
+          <span class="me-3 [&>svg]:h-5 [&>svg]:w-5">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
+              <path
+                d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+            </svg>
+          </span>
+          info@example.com
+        </p>
+        <p class="mb-4 flex items-center justify-center md:justify-start">
+          <span class="me-3 [&>svg]:h-5 [&>svg]:w-5">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M1.5 4.5a3 3 0 013-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 01-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 006.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 011.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 01-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5z"
+                clip-rule="evenodd" />
+            </svg>
+          </span>
+          + 01 234 567 88
+        </p>
+        <p class="flex items-center justify-center md:justify-start">
+          <span class="me-3 [&>svg]:h-5 [&>svg]:w-5">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M7.875 1.5C6.839 1.5 6 2.34 6 3.375v2.99c-.426.053-.851.11-1.274.174-1.454.218-2.476 1.483-2.476 2.917v6.294a3 3 0 003 3h.27l-.155 1.705A1.875 1.875 0 007.232 22.5h9.536a1.875 1.875 0 001.867-2.045l-.155-1.705h.27a3 3 0 003-3V9.456c0-1.434-1.022-2.7-2.476-2.917A48.716 48.716 0 0018 6.366V3.375c0-1.036-.84-1.875-1.875-1.875h-8.25zM16.5 6.205v-2.83A.375.375 0 0016.125 3h-8.25a.375.375 0 00-.375.375v2.83a49.353 49.353 0 019 0zm-.217 8.265c.178.018.317.16.333.337l.526 5.784a.375.375 0 01-.374.409H7.232a.375.375 0 01-.374-.409l.526-5.784a.373.373 0 01.333-.337 41.741 41.741 0 018.566 0zm.967-3.97a.75.75 0 01.75-.75h.008a.75.75 0 01.75.75v.008a.75.75 0 01-.75.75H18a.75.75 0 01-.75-.75V10.5zM15 9.75a.75.75 0 00-.75.75v.008c0 .414.336.75.75.75h.008a.75.75 0 00.75-.75V10.5a.75.75 0 00-.75-.75H15z"
+                clip-rule="evenodd" />
+            </svg>
+          </span>
+          + 01 234 567 89
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!--Copyright section-->
+  <div class="bg-black/5 p-6 text-center">
+    <span>© 2023 Copyright:</span>
+    <a class="font-semibold" href="https://tw-elements.com/"
+      >TW Elements</a
+    >
+  </div>
+</footer>
+       <script src="https://cdn.jsdelivr.net/npm/tw-elements/js/tw-elements.umd.min.js"></script>
+</body>
+</html>
